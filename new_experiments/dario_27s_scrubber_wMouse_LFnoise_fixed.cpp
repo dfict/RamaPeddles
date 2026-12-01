@@ -68,45 +68,47 @@ static const int GENLIB_LOOPCOUNT_BAIL = 100000;
 // The State struct contains all the state and procedures for the gendsp kernel
 typedef struct State {
 	CommonState __commonstate;
-	Data m_mybuffer_4;
-	int vectorsize;
+	Data m_mybuffer_12;
+	Phasor __m_phasor_29;
 	int __exception;
-	t_sample m_freq_12;
-	t_sample m_last_value_13;
-	t_sample m_mul_11;
-	t_sample m_target_value_14;
+	int vectorsize;
 	t_sample m_phase_15;
-	t_sample m_add_10;
-	t_sample __m_carry_18;
+	t_sample m_target_value_14;
+	t_sample m_last_value_13;
+	t_sample m_knob3_stutter_1;
 	t_sample __m_count_16;
-	t_sample m_current_value_9;
-	t_sample m_phase_8;
-	t_sample m_knob3_stutter_7;
-	t_sample m_gate_1;
-	t_sample samplerate;
 	t_sample __m_slide_23;
-	t_sample m_LFnoiseSwitch_2;
-	t_sample m_knob2_stutter_5;
-	t_sample m_knob4_mix_3;
-	t_sample m_knob1_slide_6;
+	t_sample __m_carry_18;
 	t_sample __m_slide_26;
+	t_sample samplerate;
+	t_sample m_knob1_slide_11;
+	t_sample samples_to_seconds;
+	t_sample m_add_4;
+	t_sample m_current_value_3;
+	t_sample m_phase_2;
+	t_sample m_knob2_stutter_10;
+	t_sample m_mul_5;
+	t_sample m_LFnoiseSwitch_7;
+	t_sample m_freq_6;
+	t_sample m_gate_8;
+	t_sample m_knob4_mix_9;
 	// re-initialize all member variables;
 	inline void reset(t_param __sr, int __vs) {
 		__exception = 0;
 		vectorsize = __vs;
 		samplerate = __sr;
-		m_gate_1 = ((int)0);
-		m_LFnoiseSwitch_2 = ((int)0);
-		m_knob4_mix_3 = ((int)0);
-		m_mybuffer_4.reset("mybuffer", ((int)262144), ((int)1));
-		m_knob2_stutter_5 = ((int)0);
-		m_knob1_slide_6 = 1;
-		m_knob3_stutter_7 = ((int)0);
-		m_phase_8 = ((int)0);
-		m_current_value_9 = ((int)0);
-		m_add_10 = ((int)0);
-		m_mul_11 = ((int)1);
-		m_freq_12 = ((int)1);
+		m_knob3_stutter_1 = ((int)0);
+		m_phase_2 = ((int)0);
+		m_current_value_3 = ((int)0);
+		m_add_4 = ((int)0);
+		m_mul_5 = ((int)1);
+		m_freq_6 = ((int)1);
+		m_LFnoiseSwitch_7 = ((int)0);
+		m_gate_8 = ((int)0);
+		m_knob4_mix_9 = ((int)0);
+		m_knob2_stutter_10 = ((int)0);
+		m_knob1_slide_11 = 1;
+		m_mybuffer_12.reset("mybuffer", ((int)262144), ((int)1));
 		m_last_value_13 = ((int)0);
 		m_target_value_14 = ((int)0);
 		m_phase_15 = ((int)0);
@@ -114,6 +116,8 @@ typedef struct State {
 		__m_carry_18 = 0;
 		__m_slide_23 = 0;
 		__m_slide_26 = 0;
+		samples_to_seconds = (1 / samplerate);
+		__m_phasor_29.reset(0);
 		genlib_reset_complete(this);
 		
 	};
@@ -132,30 +136,31 @@ typedef struct State {
 			return __exception;
 			
 		};
-		t_sample phasor_inc = safediv(m_freq_12, samplerate);
-		int mybuffer_dim = m_mybuffer_4.dim;
-		int mybuffer_channels = m_mybuffer_4.channels;
-		int mybuffer_dim_152 = mybuffer_dim;
-		t_sample phasor_inc_252 = safediv(m_freq_12, samplerate);
-		t_sample choice_20 = int(m_gate_1);
-		t_sample add_128 = (m_knob2_stutter_5 + m_knob3_stutter_7);
-		t_sample sub_267 = (add_128 - ((int)0));
-		t_sample scale_264 = ((safepow((sub_267 * ((t_sample)0.5)), ((int)1)) * ((int)262144)) + ((int)0));
-		t_sample iup_24 = (1 / maximum(1, abs(scale_264)));
-		t_sample idown_25 = (1 / maximum(1, abs(scale_264)));
-		t_sample iup_27 = (1 / maximum(1, abs(scale_264)));
-		t_sample idown_28 = (1 / maximum(1, abs(scale_264)));
+		int mybuffer_dim = m_mybuffer_12.dim;
+		int mybuffer_channels = m_mybuffer_12.channels;
+		int mybuffer_dim_332 = mybuffer_dim;
+		t_sample phasor_inc = safediv(m_freq_6, samplerate);
+		t_sample phasor_inc_337 = safediv(m_freq_6, samplerate);
+		t_sample choice_20 = int(m_gate_8);
+		t_sample add_308 = (m_knob2_stutter_10 + m_knob3_stutter_1);
+		t_sample sub_379 = (add_308 - ((int)0));
+		t_sample scale_376 = ((safepow((sub_379 * ((t_sample)0.5)), ((int)1)) * ((int)262144)) + ((int)0));
+		t_sample iup_24 = (1 / maximum(1, abs(scale_376)));
+		t_sample idown_25 = (1 / maximum(1, abs(scale_376)));
+		t_sample iup_27 = (1 / maximum(1, abs(scale_376)));
+		t_sample idown_28 = (1 / maximum(1, abs(scale_376)));
+		samples_to_seconds = (1 / samplerate);
 		// the main sample loop;
 		while ((__n--)) {
 			const t_sample in1 = (*(__in1++));
-			m_phase_8 = (m_phase_8 + phasor_inc);
-			if ((m_phase_8 >= ((int)1))) {
-				m_phase_8 = (m_phase_8 - ((int)1));
-				m_current_value_9 = noise();
+			m_phase_2 = (m_phase_2 + phasor_inc);
+			if ((m_phase_2 >= ((int)1))) {
+				m_phase_2 = (m_phase_2 - ((int)1));
+				m_current_value_3 = noise();
 				
 			};
-			t_sample output = ((m_current_value_9 * m_mul_11) + m_add_10);
-			m_phase_15 = (m_phase_15 + phasor_inc_252);
+			t_sample output = ((m_current_value_3 * m_mul_5) + m_add_4);
+			m_phase_15 = (m_phase_15 + phasor_inc_337);
 			if ((m_phase_15 >= ((int)1))) {
 				m_phase_15 = (m_phase_15 - ((int)1));
 				m_last_value_13 = m_target_value_14;
@@ -163,8 +168,7 @@ typedef struct State {
 				
 			};
 			t_sample interp = (m_last_value_13 + ((m_target_value_14 - m_last_value_13) * m_phase_15));
-			t_sample output_253 = ((interp * m_mul_11) + m_add_10);
-			t_sample out2 = ((int)3);
+			t_sample output_338 = ((interp * m_mul_5) + m_add_4);
 			t_sample out3 = in1;
 			__m_count_16 = (((int)0) ? 0 : (fixdenorm(__m_count_16 + ((int)1))));
 			int carry_17 = 0;
@@ -172,49 +176,53 @@ typedef struct State {
 				__m_count_16 = 0;
 				__m_carry_18 = 0;
 				
-			} else if (((mybuffer_dim_152 > 0) && (__m_count_16 >= mybuffer_dim_152))) {
-				int wraps_19 = (__m_count_16 / mybuffer_dim_152);
+			} else if (((mybuffer_dim_332 > 0) && (__m_count_16 >= mybuffer_dim_332))) {
+				int wraps_19 = (__m_count_16 / mybuffer_dim_332);
 				__m_carry_18 = (__m_carry_18 + wraps_19);
-				__m_count_16 = (__m_count_16 - (wraps_19 * mybuffer_dim_152));
+				__m_count_16 = (__m_count_16 - (wraps_19 * mybuffer_dim_332));
 				carry_17 = 1;
 				
 			};
-			int counter_149 = __m_count_16;
-			int counter_150 = carry_17;
-			int counter_151 = __m_carry_18;
-			t_sample gate_141 = ((choice_20 >= 1) ? counter_149 : 0);
-			int index_trunc_21 = fixnan(floor(gate_141));
+			int counter_329 = __m_count_16;
+			int counter_330 = carry_17;
+			int counter_331 = __m_carry_18;
+			t_sample gate_321 = ((choice_20 >= 1) ? counter_329 : 0);
+			int index_trunc_21 = fixnan(floor(gate_321));
 			bool index_ignore_22 = ((index_trunc_21 >= mybuffer_dim) || (index_trunc_21 < 0));
 			if ((!index_ignore_22)) {
-				m_mybuffer_4.write(in1, index_trunc_21, 0);
+				m_mybuffer_12.write(in1, index_trunc_21, 0);
 				
 			};
-			t_sample switch_129 = (m_LFnoiseSwitch_2 ? output : output_253);
-			__m_slide_23 = fixdenorm((__m_slide_23 + (((m_knob2_stutter_5 > __m_slide_23) ? iup_24 : idown_25) * (m_knob2_stutter_5 - __m_slide_23))));
-			t_sample slide_140 = __m_slide_23;
-			__m_slide_26 = fixdenorm((__m_slide_26 + (((m_knob3_stutter_7 > __m_slide_26) ? iup_27 : idown_28) * (m_knob3_stutter_7 - __m_slide_26))));
-			t_sample slide_142 = __m_slide_26;
-			t_sample sub_139 = (slide_140 - slide_142);
-			t_sample abs_138 = fabs(sub_139);
-			t_sample rdiv_137 = safediv(((int)1), abs_138);
-			t_sample mul_143 = (switch_129 * rdiv_137);
-			t_sample orange_270 = (slide_142 - slide_140);
-			t_sample sub_271 = (mul_143 - ((int)0));
-			t_sample scale_268 = ((safepow((sub_271 * ((t_sample)1)), ((int)1)) * orange_270) + slide_140);
-			double sample_index_29 = (scale_268 * (mybuffer_dim - 1));
-			int index_trunc_30 = fixnan(floor(sample_index_29));
-			double index_fract_31 = (sample_index_29 - index_trunc_30);
-			int index_trunc_32 = (index_trunc_30 + 1);
-			bool index_ignore_33 = ((index_trunc_30 >= mybuffer_dim) || (index_trunc_30 < 0));
-			bool index_ignore_34 = ((index_trunc_32 >= mybuffer_dim) || (index_trunc_32 < 0));
+			t_sample switch_309 = (m_LFnoiseSwitch_7 ? output : output_338);
+			__m_slide_23 = fixdenorm((__m_slide_23 + (((m_knob2_stutter_10 > __m_slide_23) ? iup_24 : idown_25) * (m_knob2_stutter_10 - __m_slide_23))));
+			t_sample slide_320 = __m_slide_23;
+			__m_slide_26 = fixdenorm((__m_slide_26 + (((m_knob3_stutter_1 > __m_slide_26) ? iup_27 : idown_28) * (m_knob3_stutter_1 - __m_slide_26))));
+			t_sample slide_322 = __m_slide_26;
+			t_sample sub_319 = (slide_320 - slide_322);
+			t_sample abs_318 = fabs(sub_319);
+			t_sample rdiv_317 = safediv(((int)1), abs_318);
+			t_sample mul_323 = (switch_309 * rdiv_317);
+			t_sample phasor_325 = __m_phasor_29(mul_323, samples_to_seconds);
+			t_sample mul_314 = (phasor_325 * ((int)2));
+			t_sample add_313 = (mul_314 + ((int)1));
+			t_sample out2 = add_313;
+			t_sample orange_382 = (slide_322 - slide_320);
+			t_sample sub_383 = (phasor_325 - ((int)0));
+			t_sample scale_380 = ((safepow((sub_383 * ((t_sample)1)), ((int)1)) * orange_382) + slide_320);
+			double sample_index_30 = (scale_380 * (mybuffer_dim - 1));
+			int index_trunc_31 = fixnan(floor(sample_index_30));
+			double index_fract_32 = (sample_index_30 - index_trunc_31);
+			int index_trunc_33 = (index_trunc_31 + 1);
+			bool index_ignore_34 = ((index_trunc_31 >= mybuffer_dim) || (index_trunc_31 < 0));
+			bool index_ignore_35 = ((index_trunc_33 >= mybuffer_dim) || (index_trunc_33 < 0));
 			// phase mybuffer channel 1;
-			double read_mybuffer_35 = (index_ignore_33 ? 0 : m_mybuffer_4.read(index_trunc_30, 0));
-			double read_mybuffer_36 = (index_ignore_34 ? 0 : m_mybuffer_4.read(index_trunc_32, 0));
-			double readinterp_37 = linear_interp(index_fract_31, read_mybuffer_35, read_mybuffer_36);
-			t_sample sample_mybuffer_146 = readinterp_37;
-			t_sample index_mybuffer_147 = sample_index_29;
-			t_sample mix_272 = (in1 + (m_knob4_mix_3 * (sample_mybuffer_146 - in1)));
-			t_sample out1 = mix_272;
+			double read_mybuffer_36 = (index_ignore_34 ? 0 : m_mybuffer_12.read(index_trunc_31, 0));
+			double read_mybuffer_37 = (index_ignore_35 ? 0 : m_mybuffer_12.read(index_trunc_33, 0));
+			double readinterp_38 = linear_interp(index_fract_32, read_mybuffer_36, read_mybuffer_37);
+			t_sample sample_mybuffer_326 = readinterp_38;
+			t_sample index_mybuffer_327 = sample_index_30;
+			t_sample mix_384 = (in1 + (m_knob4_mix_9 * (sample_mybuffer_326 - in1)));
+			t_sample out1 = mix_384;
 			// assign results to output buffer;
 			(*(__out1++)) = out1;
 			(*(__out2++)) = out2;
@@ -224,35 +232,35 @@ typedef struct State {
 		return __exception;
 		
 	};
-	inline void set_gate1(t_param _value) {
-		m_gate_1 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
-	};
-	inline void set_LFnoiseSwitch(t_param _value) {
-		m_LFnoiseSwitch_2 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
-	};
-	inline void set_knob4_mix(t_param _value) {
-		m_knob4_mix_3 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
-	};
-	inline void set_mybuffer(void * _value) {
-		m_mybuffer_4.setbuffer(_value);
-	};
-	inline void set_knob2_stutter(t_param _value) {
-		m_knob2_stutter_5 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
-	};
-	inline void set_knob1_slide(t_param _value) {
-		m_knob1_slide_6 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
-	};
 	inline void set_knob3_stutter(t_param _value) {
-		m_knob3_stutter_7 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+		m_knob3_stutter_1 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
 	};
 	inline void set_add(t_param _value) {
-		m_add_10 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+		m_add_4 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
 	};
 	inline void set_mul(t_param _value) {
-		m_mul_11 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+		m_mul_5 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
 	};
 	inline void set_freq(t_param _value) {
-		m_freq_12 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+		m_freq_6 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_LFnoiseSwitch(t_param _value) {
+		m_LFnoiseSwitch_7 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_gate1(t_param _value) {
+		m_gate_8 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_knob4_mix(t_param _value) {
+		m_knob4_mix_9 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_knob2_stutter(t_param _value) {
+		m_knob2_stutter_10 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_knob1_slide(t_param _value) {
+		m_knob1_slide_11 = (_value < 0 ? 0 : (_value > 1 ? 1 : _value));
+	};
+	inline void set_mybuffer(void * _value) {
+		m_mybuffer_12.setbuffer(_value);
 	};
 	
 } State;
@@ -315,15 +323,15 @@ void setparameter(CommonState *cself, long index, t_param value, void *ref) {
 void getparameter(CommonState *cself, long index, t_param *value) {
 	State *self = (State *)cself;
 	switch (index) {
-		case 0: *value = self->m_LFnoiseSwitch_2; break;
-		case 1: *value = self->m_add_10; break;
-		case 2: *value = self->m_freq_12; break;
-		case 3: *value = self->m_gate_1; break;
-		case 4: *value = self->m_knob1_slide_6; break;
-		case 5: *value = self->m_knob2_stutter_5; break;
-		case 6: *value = self->m_knob3_stutter_7; break;
-		case 7: *value = self->m_knob4_mix_3; break;
-		case 8: *value = self->m_mul_11; break;
+		case 0: *value = self->m_LFnoiseSwitch_7; break;
+		case 1: *value = self->m_add_4; break;
+		case 2: *value = self->m_freq_6; break;
+		case 3: *value = self->m_gate_8; break;
+		case 4: *value = self->m_knob1_slide_11; break;
+		case 5: *value = self->m_knob2_stutter_10; break;
+		case 6: *value = self->m_knob3_stutter_1; break;
+		case 7: *value = self->m_knob4_mix_9; break;
+		case 8: *value = self->m_mul_5; break;
 		
 		
 		default: break;
@@ -407,11 +415,11 @@ void *create(t_param sr, long vs) {
 	self->__commonstate.vs = vs;
 	self->__commonstate.params = (ParamInfo *)genlib_sysmem_newptr(10 * sizeof(ParamInfo));
 	self->__commonstate.numparams = 10;
-	// initialize parameter 0 ("m_LFnoiseSwitch_2")
+	// initialize parameter 0 ("m_LFnoiseSwitch_7")
 	pi = self->__commonstate.params + 0;
 	pi->name = "LFnoiseSwitch";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_LFnoiseSwitch_2;
+	pi->defaultvalue = self->m_LFnoiseSwitch_7;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -421,11 +429,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 1 ("m_add_10")
+	// initialize parameter 1 ("m_add_4")
 	pi = self->__commonstate.params + 1;
 	pi->name = "add";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_add_10;
+	pi->defaultvalue = self->m_add_4;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -435,11 +443,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 2 ("m_freq_12")
+	// initialize parameter 2 ("m_freq_6")
 	pi = self->__commonstate.params + 2;
 	pi->name = "freq";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_freq_12;
+	pi->defaultvalue = self->m_freq_6;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -449,11 +457,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 3 ("m_gate_1")
+	// initialize parameter 3 ("m_gate_8")
 	pi = self->__commonstate.params + 3;
 	pi->name = "gate1";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_gate_1;
+	pi->defaultvalue = self->m_gate_8;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -463,11 +471,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 4 ("m_knob1_slide_6")
+	// initialize parameter 4 ("m_knob1_slide_11")
 	pi = self->__commonstate.params + 4;
 	pi->name = "knob1_slide";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_knob1_slide_6;
+	pi->defaultvalue = self->m_knob1_slide_11;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -477,11 +485,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 5 ("m_knob2_stutter_5")
+	// initialize parameter 5 ("m_knob2_stutter_10")
 	pi = self->__commonstate.params + 5;
 	pi->name = "knob2_stutter";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_knob2_stutter_5;
+	pi->defaultvalue = self->m_knob2_stutter_10;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -491,11 +499,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 6 ("m_knob3_stutter_7")
+	// initialize parameter 6 ("m_knob3_stutter_1")
 	pi = self->__commonstate.params + 6;
 	pi->name = "knob3_stutter";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_knob3_stutter_7;
+	pi->defaultvalue = self->m_knob3_stutter_1;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -505,11 +513,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 7 ("m_knob4_mix_3")
+	// initialize parameter 7 ("m_knob4_mix_9")
 	pi = self->__commonstate.params + 7;
 	pi->name = "knob4_mix";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_knob4_mix_3;
+	pi->defaultvalue = self->m_knob4_mix_9;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -519,11 +527,11 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 8 ("m_mul_11")
+	// initialize parameter 8 ("m_mul_5")
 	pi = self->__commonstate.params + 8;
 	pi->name = "mul";
 	pi->paramtype = GENLIB_PARAMTYPE_FLOAT;
-	pi->defaultvalue = self->m_mul_11;
+	pi->defaultvalue = self->m_mul_5;
 	pi->defaultref = 0;
 	pi->hasinputminmax = false;
 	pi->inputmin = 0;
@@ -533,7 +541,7 @@ void *create(t_param sr, long vs) {
 	pi->outputmax = 1;
 	pi->exp = 0;
 	pi->units = "";		// no units defined
-	// initialize parameter 9 ("m_mybuffer_4")
+	// initialize parameter 9 ("m_mybuffer_12")
 	pi = self->__commonstate.params + 9;
 	pi->name = "mybuffer";
 	pi->paramtype = GENLIB_PARAMTYPE_SYM;
