@@ -1,0 +1,1696 @@
+{
+	"class": "Module",
+	"id": "node_125222",
+	"inlets": {
+		
+	},
+	"outlets": [
+		{
+			"assist": "out1"
+		},
+		{
+			"assist": "out2"
+		},
+		{
+			"assist": "out3"
+		},
+		{
+			"assist": "out4"
+		}
+	],
+	"imports": {
+		
+	},
+	"functions": {
+		
+	},
+	"block": {
+		"class": "Block",
+		"id": "node_125553",
+		"children": [
+			{
+				"class": "Declaration",
+				"id": "node_125238",
+				"name": "history_2112",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125239",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [history history_2112 0 $in1] => history_2112"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "signal t_sample",
+				"typename": "History",
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [history history_2112 0 $in1] => history_2112"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125236",
+				"name": "sw7",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125237",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param sw7 0] => sw7"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param sw7 0] => sw7"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125234",
+				"name": "knob1",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125235",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param knob1 0] => knob1"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param knob1 0] => knob1"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125232",
+				"name": "knob2",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125233",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param knob2 0] => knob2"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param knob2 0] => knob2"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125230",
+				"name": "sw1",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125231",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param sw1 0] => sw1"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param sw1 0] => sw1"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125228",
+				"name": "sw4",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125229",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param sw4 0] => sw4"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param sw4 0] => sw4"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125226",
+				"name": "sw2",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125227",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param sw2 0] => sw2"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param sw2 0] => sw2"
+			},
+			{
+				"class": "Declaration",
+				"id": "node_125224",
+				"name": "sw3",
+				"inputs": [
+					{
+						"class": "Constant",
+						"id": "node_125225",
+						"value": "0",
+						"eval": 0,
+						"type": "constant int",
+						"source": "box: [param sw3 0] => sw3"
+					}
+				],
+				"attributes": {
+					
+				},
+				"type": "control t_sample",
+				"typename": "Param",
+				"source": "box: [param sw3 0] => sw3"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125248",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125249",
+						"operator": "switch",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125250",
+								"name": "sw3",
+								"type": "control t_sample",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2087"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125562",
+								"value": 0,
+								"eval": 0,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2087"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125563",
+								"value": 1,
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2087"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2087"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125253",
+						"name": "switch_2087",
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2087"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2088 parent: box: [switch $in1 $in2 $in3] => switch_2087"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125262",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125263",
+						"operator": "switch",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125264",
+								"name": "sw4",
+								"type": "control t_sample",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2086"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125566",
+								"value": 2,
+								"eval": 2,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2086"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125567",
+								"value": 1,
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2086"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2086"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125267",
+						"name": "switch_2086",
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2086"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2088 parent: box: [switch $in1 $in2 $in3] => switch_2086"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125268",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125269",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125270",
+								"name": "switch_2087",
+								"type": "control int",
+								"source": "box: [add $in1 $in2] => add_2081"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125271",
+								"name": "switch_2086",
+								"type": "control int",
+								"source": "box: [add $in1 $in2] => add_2081"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [add $in1 $in2] => add_2081"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125272",
+						"name": "add_2081",
+						"type": "control int",
+						"source": "box: [add $in1 $in2] => add_2081"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2088 parent: box: [add $in1 $in2] => add_2081"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125276",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125277",
+						"operator": "sub",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125554",
+								"name": "add_2081",
+								"type": "control int",
+								"source": "box: [sub $in1 1] => sub_2144"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125279",
+								"value": "1",
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [sub $in1 1] => sub_2144"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [sub $in1 1] => sub_2144"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125280",
+						"name": "sub_2144",
+						"type": "control int",
+						"source": "box: [sub $in1 1] => sub_2144"
+					}
+				],
+				"source": "box: [sub $in1 1] => sub_2144"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125281",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125282",
+						"name": "sub_2144",
+						"type": "control int",
+						"source": "box: [out 4 $in1] => "
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125283",
+						"name": "out4",
+						"type": "signal t_sample",
+						"source": "box: [out 4 $in1] => "
+					}
+				],
+				"source": "box: [out 4 $in1] => "
+			},
+			{
+				"class": "Statement",
+				"id": "node_125292",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125293",
+						"operator": "switch",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125294",
+								"name": "sw1",
+								"type": "control t_sample",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2103"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125570",
+								"value": 0,
+								"eval": 0,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2103"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125571",
+								"value": 1,
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2103"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2103"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125297",
+						"name": "switch_2103",
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2103"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2104 parent: box: [switch $in1 $in2 $in3] => switch_2103"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125306",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125307",
+						"operator": "switch",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125308",
+								"name": "sw2",
+								"type": "control t_sample",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2102"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125574",
+								"value": 2,
+								"eval": 2,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2102"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125575",
+								"value": 1,
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [switch $in1 $in2 $in3] => switch_2102"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2102"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125311",
+						"name": "switch_2102",
+						"type": "control int",
+						"source": "box: [switch $in1 $in2 $in3] => switch_2102"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2104 parent: box: [switch $in1 $in2 $in3] => switch_2102"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125312",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125313",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125314",
+								"name": "switch_2103",
+								"type": "control int",
+								"source": "box: [add $in1 $in2] => add_2097"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125315",
+								"name": "switch_2102",
+								"type": "control int",
+								"source": "box: [add $in1 $in2] => add_2097"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [add $in1 $in2] => add_2097"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125316",
+						"name": "add_2097",
+						"type": "control int",
+						"source": "box: [add $in1 $in2] => add_2097"
+					}
+				],
+				"source": "source: [gen $in1 $in2] => gen_2104 parent: box: [add $in1 $in2] => add_2097"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125320",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125321",
+						"operator": "sub",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125555",
+								"name": "add_2097",
+								"type": "control int",
+								"source": "box: [sub $in1 1] => sub_2127"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125323",
+								"value": "1",
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [sub $in1 1] => sub_2127"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [sub $in1 1] => sub_2127"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125324",
+						"name": "sub_2127",
+						"type": "control int",
+						"source": "box: [sub $in1 1] => sub_2127"
+					}
+				],
+				"source": "box: [sub $in1 1] => sub_2127"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125325",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125326",
+						"name": "sub_2127",
+						"type": "control int",
+						"source": "box: [out 3 $in1] => "
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125327",
+						"name": "out3",
+						"type": "signal t_sample",
+						"source": "box: [out 3 $in1] => "
+					}
+				],
+				"source": "box: [out 3 $in1] => "
+			},
+			{
+				"class": "Statement",
+				"id": "node_125328",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125329",
+						"operator": "sah",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125330",
+								"name": "history_2112",
+								"type": "signal t_sample",
+								"source": "box: [sah $in1 $in2 $in3] => sah_2113"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125331",
+								"name": "sw7",
+								"type": "control t_sample",
+								"source": "box: [sah $in1 $in2 $in3] => sah_2113"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125332",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "box: [sah $in1 $in2 $in3] => sah_2113"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [sah $in1 $in2 $in3] => sah_2113"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125333",
+						"name": "sah_2113",
+						"type": "signal t_sample",
+						"source": "box: [sah $in1 $in2 $in3] => sah_2113"
+					}
+				],
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [sah $in1 $in2 $in3] => sah_2113"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125334",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125335",
+						"name": "sah_2113",
+						"type": "signal t_sample",
+						"source": "box: [out 1 $in1] => "
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125336",
+						"name": "gen_2115",
+						"type": "signal t_sample",
+						"source": "box: [out 1 $in1] => "
+					}
+				],
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [out 1 $in1] => "
+			},
+			{
+				"class": "Statement",
+				"id": "node_125337",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125338",
+						"operator": "sub",
+						"inputs": [
+							{
+								"class": "Constant",
+								"id": "node_125339",
+								"value": "1",
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [rsub $in1 1] => rsub_2111"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125340",
+								"name": "sah_2113",
+								"type": "signal t_sample",
+								"source": "box: [rsub $in1 1] => rsub_2111"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [rsub $in1 1] => rsub_2111"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125341",
+						"name": "rsub_2111",
+						"type": "signal t_sample",
+						"source": "box: [rsub $in1 1] => rsub_2111"
+					}
+				],
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [rsub $in1 1] => rsub_2111"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125342",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125343",
+						"operator": "fixdenorm",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125344",
+								"name": "rsub_2111",
+								"type": "signal t_sample",
+								"source": "box: [history history_2112 0 $in1] => history_2112"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [history history_2112 0 $in1] => history_2112"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125345",
+						"name": "history_2112_next_2114",
+						"type": "signal t_sample",
+						"source": "box: [history history_2112 0 $in1] => history_2112"
+					}
+				],
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [history history_2112 0 $in1] => history_2112"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125346",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125347",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125348",
+								"name": "gen_2115",
+								"type": "signal t_sample",
+								"source": "box: [add $in1 1] => add_2110"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125349",
+								"value": "1",
+								"eval": 1,
+								"type": "constant int",
+								"source": "box: [add $in1 1] => add_2110"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [add $in1 1] => add_2110"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125350",
+						"name": "add_2110",
+						"type": "signal t_sample",
+						"source": "box: [add $in1 1] => add_2110"
+					}
+				],
+				"source": "box: [add $in1 1] => add_2110"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125475",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125476",
+						"operator": "sub",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125498",
+								"name": "knob1",
+								"type": "control t_sample",
+								"source": "code: 3:9 -> 3:9 [scale $in1 0 1 0 1 $in2] => scale_2076"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125499",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "code: 3:15 -> 3:15 [scale $in1 0 1 0 1 $in2] => scale_2076"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control t_sample",
+						"source": "code: 3:9 -> 3:18 [scale $in1 0 1 0 1 $in2] => scale_2076"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125497",
+						"name": "sub_2180",
+						"type": "control t_sample",
+						"source": "code: 3:2 -> 3:2 [scale $in1 0 1 0 1 $in2] => scale_2076"
+					}
+				],
+				"source": "code: 3:2 -> 3:18 [scale $in1 0 1 0 1 $in2] => scale_2076"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125480",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125481",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Expression",
+								"id": "node_125482",
+								"operator": "mul",
+								"inputs": [
+									{
+										"class": "Expression",
+										"id": "node_125483",
+										"operator": "pow",
+										"inputs": [
+											{
+												"class": "Expression",
+												"id": "node_125484",
+												"operator": "div",
+												"inputs": [
+													{
+														"class": "Variable",
+														"id": "node_125501",
+														"name": "sub_2180",
+														"type": "control t_sample",
+														"source": "code: 4:13 -> 4:13 [scale $in1 0 1 0 1 $in2] => scale_2076"
+													},
+													{
+														"class": "Constant",
+														"id": "node_125578",
+														"value": 1,
+														"eval": 1,
+														"type": "constant int",
+														"source": "code: 4:18 -> 4:18 [scale $in1 0 1 0 1 $in2] => scale_2076"
+													}
+												],
+												"attributes": {
+													
+												},
+												"type": "control t_sample",
+												"source": "code: 4:13 -> 4:24 [scale $in1 0 1 0 1 $in2] => scale_2076"
+											},
+											{
+												"class": "Constant",
+												"id": "node_125503",
+												"value": "1",
+												"eval": 1,
+												"type": "constant int",
+												"source": "code: 4:26 -> 4:26 [scale $in1 0 1 0 1 $in2] => scale_2076"
+											}
+										],
+										"attributes": {
+											
+										},
+										"type": "control t_sample",
+										"source": "code: 4:9 -> 4:29 [scale $in1 0 1 0 1 $in2] => scale_2076"
+									},
+									{
+										"class": "Constant",
+										"id": "node_125579",
+										"value": 1,
+										"eval": 1,
+										"type": "constant int",
+										"source": "code: 4:31 -> 4:31 [scale $in1 0 1 0 1 $in2] => scale_2076"
+									}
+								],
+								"attributes": {
+									
+								},
+								"type": "control t_sample",
+								"source": "code: 4:9 -> 4:37 [scale $in1 0 1 0 1 $in2] => scale_2076"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125505",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "code: 4:38 -> 4:38 [scale $in1 0 1 0 1 $in2] => scale_2076"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control t_sample",
+						"source": "code: 4:9 -> 4:41 [scale $in1 0 1 0 1 $in2] => scale_2076"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125500",
+						"name": "scale_2177",
+						"type": "control t_sample",
+						"source": "code: 4:2 -> 4:2 [scale $in1 0 1 0 1 $in2] => scale_2076"
+					}
+				],
+				"source": "code: 4:2 -> 4:41 [scale $in1 0 1 0 1 $in2] => scale_2076"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125519",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125520",
+						"operator": "sub",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125542",
+								"name": "knob2",
+								"type": "control t_sample",
+								"source": "code: 3:9 -> 3:9 [scale $in1 0 1 0 1 $in2] => scale_2075"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125543",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "code: 3:15 -> 3:15 [scale $in1 0 1 0 1 $in2] => scale_2075"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control t_sample",
+						"source": "code: 3:9 -> 3:18 [scale $in1 0 1 0 1 $in2] => scale_2075"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125541",
+						"name": "sub_2184",
+						"type": "control t_sample",
+						"source": "code: 3:2 -> 3:2 [scale $in1 0 1 0 1 $in2] => scale_2075"
+					}
+				],
+				"source": "code: 3:2 -> 3:18 [scale $in1 0 1 0 1 $in2] => scale_2075"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125524",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125525",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Expression",
+								"id": "node_125526",
+								"operator": "mul",
+								"inputs": [
+									{
+										"class": "Expression",
+										"id": "node_125527",
+										"operator": "pow",
+										"inputs": [
+											{
+												"class": "Expression",
+												"id": "node_125528",
+												"operator": "div",
+												"inputs": [
+													{
+														"class": "Variable",
+														"id": "node_125545",
+														"name": "sub_2184",
+														"type": "control t_sample",
+														"source": "code: 4:13 -> 4:13 [scale $in1 0 1 0 1 $in2] => scale_2075"
+													},
+													{
+														"class": "Constant",
+														"id": "node_125582",
+														"value": 1,
+														"eval": 1,
+														"type": "constant int",
+														"source": "code: 4:18 -> 4:18 [scale $in1 0 1 0 1 $in2] => scale_2075"
+													}
+												],
+												"attributes": {
+													
+												},
+												"type": "control t_sample",
+												"source": "code: 4:13 -> 4:24 [scale $in1 0 1 0 1 $in2] => scale_2075"
+											},
+											{
+												"class": "Constant",
+												"id": "node_125547",
+												"value": "1",
+												"eval": 1,
+												"type": "constant int",
+												"source": "code: 4:26 -> 4:26 [scale $in1 0 1 0 1 $in2] => scale_2075"
+											}
+										],
+										"attributes": {
+											
+										},
+										"type": "control t_sample",
+										"source": "code: 4:9 -> 4:29 [scale $in1 0 1 0 1 $in2] => scale_2075"
+									},
+									{
+										"class": "Constant",
+										"id": "node_125583",
+										"value": 1,
+										"eval": 1,
+										"type": "constant int",
+										"source": "code: 4:31 -> 4:31 [scale $in1 0 1 0 1 $in2] => scale_2075"
+									}
+								],
+								"attributes": {
+									
+								},
+								"type": "control t_sample",
+								"source": "code: 4:9 -> 4:37 [scale $in1 0 1 0 1 $in2] => scale_2075"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125549",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "code: 4:38 -> 4:38 [scale $in1 0 1 0 1 $in2] => scale_2075"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control t_sample",
+						"source": "code: 4:9 -> 4:41 [scale $in1 0 1 0 1 $in2] => scale_2075"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125544",
+						"name": "scale_2181",
+						"type": "control t_sample",
+						"source": "code: 4:2 -> 4:2 [scale $in1 0 1 0 1 $in2] => scale_2075"
+					}
+				],
+				"source": "code: 4:2 -> 4:41 [scale $in1 0 1 0 1 $in2] => scale_2075"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125381",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125382",
+						"operator": "selector",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125556",
+								"name": "add_2097",
+								"type": "control int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125587",
+								"value": 100,
+								"eval": 100,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125588",
+								"value": 300,
+								"eval": 300,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125589",
+								"value": 412,
+								"eval": 412,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125387",
+						"name": "selector_2096",
+						"type": "control int",
+						"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+					}
+				],
+				"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2096"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125388",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125389",
+						"operator": "cycle",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125390",
+								"name": "selector_2096",
+								"type": "control int",
+								"source": "box: [cycle $in1] => cycle_2108,cycleindex_2109"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2108,cycleindex_2109"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125391",
+						"name": "cycle_2108",
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2108,cycleindex_2109"
+					},
+					{
+						"class": "Variable",
+						"id": "node_125392",
+						"name": "cycleindex_2109",
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2108,cycleindex_2109"
+					}
+				],
+				"source": "box: [cycle $in1] => cycle_2108,cycleindex_2109"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125393",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125394",
+						"operator": "mul",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125395",
+								"name": "cycle_2108",
+								"type": "signal t_sample",
+								"source": "box: [mul $in1 0.1] => mul_2107"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125396",
+								"value": "0.1",
+								"eval": 0.1,
+								"type": "constant t_sample",
+								"source": "box: [mul $in1 0.1] => mul_2107"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 0.1] => mul_2107"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125397",
+						"name": "mul_2107",
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 0.1] => mul_2107"
+					}
+				],
+				"source": "box: [mul $in1 0.1] => mul_2107"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125398",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125399",
+						"operator": "mul",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125400",
+								"name": "mul_2107",
+								"type": "signal t_sample",
+								"source": "box: [mul $in1 $in2] => mul_2106"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125557",
+								"name": "scale_2177",
+								"type": "control t_sample",
+								"source": "box: [mul $in1 $in2] => mul_2106"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 $in2] => mul_2106"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125402",
+						"name": "mul_2106",
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 $in2] => mul_2106"
+					}
+				],
+				"source": "box: [mul $in1 $in2] => mul_2106"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125415",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125416",
+						"operator": "selector",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125558",
+								"name": "add_2081",
+								"type": "control int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125593",
+								"value": 140,
+								"eval": 140,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125594",
+								"value": 320,
+								"eval": 320,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125595",
+								"value": 430,
+								"eval": 430,
+								"type": "constant int",
+								"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "control int",
+						"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125421",
+						"name": "selector_2080",
+						"type": "control int",
+						"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+					}
+				],
+				"source": "box: [selector $in1 $in2 $in3 $in4] => selector_2080"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125422",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125423",
+						"operator": "cycle",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125424",
+								"name": "selector_2080",
+								"type": "control int",
+								"source": "box: [cycle $in1] => cycle_2091,cycleindex_2092"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2091,cycleindex_2092"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125425",
+						"name": "cycle_2091",
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2091,cycleindex_2092"
+					},
+					{
+						"class": "Variable",
+						"id": "node_125426",
+						"name": "cycleindex_2092",
+						"type": "signal t_sample",
+						"source": "box: [cycle $in1] => cycle_2091,cycleindex_2092"
+					}
+				],
+				"source": "box: [cycle $in1] => cycle_2091,cycleindex_2092"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125427",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125428",
+						"operator": "mul",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125429",
+								"name": "cycle_2091",
+								"type": "signal t_sample",
+								"source": "box: [mul $in1 0.1] => mul_2090"
+							},
+							{
+								"class": "Constant",
+								"id": "node_125430",
+								"value": "0.1",
+								"eval": 0.1,
+								"type": "constant t_sample",
+								"source": "box: [mul $in1 0.1] => mul_2090"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 0.1] => mul_2090"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125431",
+						"name": "mul_2090",
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 0.1] => mul_2090"
+					}
+				],
+				"source": "box: [mul $in1 0.1] => mul_2090"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125432",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125433",
+						"operator": "mul",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125434",
+								"name": "mul_2090",
+								"type": "signal t_sample",
+								"source": "box: [mul $in1 $in2] => mul_2089"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125559",
+								"name": "scale_2181",
+								"type": "control t_sample",
+								"source": "box: [mul $in1 $in2] => mul_2089"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 $in2] => mul_2089"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125436",
+						"name": "mul_2089",
+						"type": "signal t_sample",
+						"source": "box: [mul $in1 $in2] => mul_2089"
+					}
+				],
+				"source": "box: [mul $in1 $in2] => mul_2089"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125437",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125438",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125439",
+								"name": "mul_2106",
+								"type": "signal t_sample",
+								"source": "box: [add $in1 $in2] => add_2105"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125440",
+								"name": "mul_2089",
+								"type": "signal t_sample",
+								"source": "box: [add $in1 $in2] => add_2105"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [add $in1 $in2] => add_2105"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125441",
+						"name": "add_2105",
+						"type": "signal t_sample",
+						"source": "box: [add $in1 $in2] => add_2105"
+					}
+				],
+				"source": "box: [add $in1 $in2] => add_2105"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125442",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125443",
+						"operator": "gate",
+						"inputs": [
+							{
+								"class": "Variable",
+								"id": "node_125444",
+								"name": "add_2110",
+								"type": "signal t_sample",
+								"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125445",
+								"name": "add_2105",
+								"type": "signal t_sample",
+								"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+							}
+						],
+						"attributes": {
+							"choices": {
+								"class": "Attribute",
+								"id": "node_125446",
+								"name": "choices",
+								"value": {
+									"class": "Constant",
+									"id": "node_124048",
+									"value": "2",
+									"eval": 2,
+									"type": "constant int",
+									"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+								},
+								"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+							}
+						},
+						"type": "signal t_sample",
+						"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125447",
+						"name": "gate_2117",
+						"type": "signal t_sample",
+						"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+					},
+					{
+						"class": "Variable",
+						"id": "node_125448",
+						"name": "gate_2118",
+						"type": "signal t_sample",
+						"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+					}
+				],
+				"source": "box: [gate $in1 $in2 @choices 2] => gate_2117,gate_2118"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125449",
+				"inputs": [
+					{
+						"class": "Expression",
+						"id": "node_125450",
+						"operator": "add",
+						"inputs": [
+							{
+								"class": "Constant",
+								"id": "node_125451",
+								"value": "0",
+								"eval": 0,
+								"type": "constant int",
+								"source": "box: [add $in1 $in2] => add_2116"
+							},
+							{
+								"class": "Variable",
+								"id": "node_125452",
+								"name": "gate_2117",
+								"type": "signal t_sample",
+								"source": "box: [add $in1 $in2] => add_2116"
+							}
+						],
+						"attributes": {
+							
+						},
+						"type": "signal t_sample",
+						"source": "box: [add $in1 $in2] => add_2116"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125453",
+						"name": "add_2116",
+						"type": "signal t_sample",
+						"source": "box: [add $in1 $in2] => add_2116"
+					}
+				],
+				"source": "box: [add $in1 $in2] => add_2116"
+			},
+			{
+				"class": "Statement",
+				"id": "node_125454",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125455",
+						"name": "add_2116",
+						"type": "signal t_sample",
+						"source": "box: [out 2 $in1] => "
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125456",
+						"name": "out2",
+						"type": "signal t_sample",
+						"source": "box: [out 2 $in1] => "
+					}
+				],
+				"source": "box: [out 2 $in1] => "
+			},
+			{
+				"class": "Statement",
+				"id": "node_125457",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125458",
+						"name": "add_2116",
+						"type": "signal t_sample",
+						"source": "box: [out 1 $in1] => "
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125459",
+						"name": "out1",
+						"type": "signal t_sample",
+						"source": "box: [out 1 $in1] => "
+					}
+				],
+				"source": "box: [out 1 $in1] => "
+			},
+			{
+				"class": "Statement",
+				"id": "node_125460",
+				"inputs": [
+					{
+						"class": "Variable",
+						"id": "node_125461",
+						"name": "history_2112_next_2114",
+						"type": "signal t_sample",
+						"source": "box: [history history_2112 0 $in1] => history_2112"
+					}
+				],
+				"outputs": [
+					{
+						"class": "Variable",
+						"id": "node_125462",
+						"name": "history_2112",
+						"type": "signal t_sample",
+						"source": "box: [history history_2112 0 $in1] => history_2112"
+					}
+				],
+				"source": "source: [gen $in1 @file swtoggle] => gen_2115 parent: box: [history history_2112 0 $in1] => history_2112"
+			}
+		]
+	},
+	"source": "patcher: gen.patcher 0x162fd8530 graph 0x600007c06310"
+}
